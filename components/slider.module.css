@@ -1,0 +1,30 @@
+/* Center pagination dots */
+.testimonialSwiper :global(.swiper-pagination) {
+  bottom: -40px !important;
+}
+
+/* Normal dot */
+.testimonialSwiper :global(.swiper-pagination-bullet) {
+  background-color: #b5002a; /* FTC red */
+  opacity: 0.4;
+  width: 10px;
+  height: 10px;
+  margin: 0 6px !important;
+  transition: all 0.3s ease;
+}
+
+/* Active dot */
+.testimonialSwiper :global(.swiper-pagination-bullet-active) {
+  opacity: 1;
+  background-color: #b5002a;
+  transform: scale(1.2);
+}
+
+:global(.testimonial-swiper .swiper-pagination-bullet) {
+  background: #cfcfcf; 
+  opacity: 1;
+}
+
+:global(.testimonial-swiper .swiper-pagination-bullet-active) {
+  background: red; 
+}

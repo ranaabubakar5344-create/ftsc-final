@@ -1,0 +1,153 @@
+.card {
+  position: relative;
+  height: 320px;
+  border-radius: 22px;
+  overflow: hidden;
+
+  background: #fff;
+  border: 1.5px solid rgba(181, 0, 42, 0.35);
+
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.12);
+  border-color: rgba(181, 0, 42, 0.55);
+}
+
+/* top number tab */
+.numberTab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #b5002a;
+  color: #fff;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* center content */
+.body {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 28px;
+  text-align: center;
+}
+
+.icon {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  color: #b5002a;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1.25;
+  max-width: 90%;
+}
+
+/* hover description */
+.hoverReveal {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 20px;
+
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 200ms ease, opacity 200ms ease;
+
+  background: #fff;
+  border-top: 1px solid rgba(181, 0, 42, 0.25);
+}
+
+.card:hover .hoverReveal {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(31, 41, 55, 0.8);
+  text-align: center;
+}
+
+/* normal */
+.normal {}
+
+/* active (red patterned) */
+.active {
+  background: #b5002a;
+  border-color: rgba(181, 0, 42, 0.55);
+}
+
+.active .title,
+.active .desc {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.active .hoverReveal {
+  background: rgba(181, 0, 42, 0.92);
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+.active .icon {
+  color: #ffffff;
+}
+
+.active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(60deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(-60deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+/* =========================
+   ICON ANIMATIONS
+========================= */
+
+/* base icon animation */
+.icon svg {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* hover animation */
+.card:hover .icon svg {
+  transform: scale(1.15) rotate(4deg);
+}
+
+/* active slide animation (auto slide) */
+.active .icon svg {
+  animation: iconFloat 2.8s ease-in-out infinite;
+}
+
+/* smooth professional floating */
+@keyframes iconFloat {
+  0% {
+    transform: translateY(0) scale(1.05);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1.05);
+  }
+}
